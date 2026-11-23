@@ -4,10 +4,10 @@ name: feeds
 # Moved from the Raspberry Pi cron on 10 Nov 2026.
 # PUBLIC repo: logs are public. Scripts print only counts and HTTP statuses; all
 # endpoints and keys come from secrets (masked by GitHub).
+# 23 Nov 2026 (Cloudflare Workers Free): the kakapo import Worker is gone. The nightly feeds now run inside the
+# kakapo repo (HuyKenny/kakapo, .github/workflows/static.yml, job `feeds`), which checks out these scripts at a pinned
+# commit and passes the slim files to its build job (encrypted). This workflow stays for manual runs only.
 on:
-  schedule:
-    - cron: "10 1 * * *"   # ATIS  02:10 CET
-    - cron: "30 1 * * *"   # Čedok 02:30 CET (full 3.8 GB SFTP stream, ~40+ min on a runner)
   workflow_dispatch:
     inputs:
       feed:
@@ -32,11 +32,7 @@ jobs:
       - name: Which feed
         id: f
         run: |
-          case "${{ github.event.inputs.feed || github.event.schedule }}" in
-            "10 1 * * *") f=atis ;;
-            "30 1 * * *") f=cedok ;;
-            *) f="${{ github.event.inputs.feed }}" ;;
-          esac
+          f="${{ github.event.inputs.feed }}"
           up="${{ github.event_name == 'schedule' || inputs.upload }}"
           [ "$up" = true ] && echo "args=" >> "$GITHUB_OUTPUT" || echo "args=--no-upload" >> "$GITHUB_OUTPUT"
           echo "feed=$f" >> "$GITHUB_OUTPUT"
