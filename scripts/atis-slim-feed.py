@@ -22,7 +22,7 @@ from xml.sax.saxutils import escape
 
 ENV_FILE = os.environ.get("KAKAPO_ENV_FILE", "/home/kenny/ai/credentials/.kakapo-credentials.env")
 NS = "{http://www.sdovolena.cz}"
-MIN_HOTELS = 300       # pojistka: míň = chyba zdroje, nenahrávat
+MIN_HOTELS = 250       # pojistka: míň = chyba zdroje, nenahrávat (1. 1. 2027: nabídka klesá přirozeně, 317 → 299)
 MAX_OFFERS = 12
 MAX_PHOTOS = 8
 DESC_MAX = 4000
